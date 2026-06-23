@@ -1,3 +1,9 @@
+
+import { intakeAgent } from "./agents/intakeagent";
+import { verificationAgent } from "./agents/verificationagent";
+import { predictionAgent } from "./agents/predictionagent";
+import { deploymentAgent } from "./agents/deploymentagent";
+import { reportingAgent } from "./agents/reportingagent";
 import { useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -5,6 +11,7 @@ import { analyzeWithPhi } from "./phi";
 
 
 function App() {
+  const [agentTimeline, setAgentTimeline] = useState([]);
   const [incidentText, setIncidentText] = useState("");
 const [analysis, setAnalysis] = useState(null);
 const [verification, setVerification] = useState(null);
@@ -59,9 +66,78 @@ const analyzeIncident = async () => {
   const text = incidentText.toLowerCase();
 
   try {
-  const phiResult = await analyzeWithPhi(incidentText);
+  setAgentTimeline([]);
 
-  const parsed = JSON.parse(phiResult);
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Intake Agent Activated"
+]);
+
+const intake = await intakeAgent(incidentText);
+
+const parsed = JSON.parse(intake.analysis);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Intake Agent Completed"
+]);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Verification Agent Activated"
+]);
+
+const verificationData =
+  await verificationAgent(parsed);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Verification Agent Completed"
+]);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Prediction Agent Activated"
+]);
+
+const predictionData =
+  await predictionAgent(parsed);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Prediction Agent Completed"
+]);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Deployment Agent Activated"
+]);
+
+const deploymentData =
+  await deploymentAgent(predictionData);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Deployment Agent Completed"
+]);
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Reporting Agent Activated"
+]);
+
+const report =
+  await reportingAgent(
+    parsed,
+    verificationData,
+    predictionData,
+    deploymentData
+  );
+
+setAgentTimeline(prev => [
+  ...prev,
+  "🟢 Reporting Agent Completed"
+]);
 
   setAnalysis({
     category: parsed.category,
@@ -71,17 +147,22 @@ const analyzeIncident = async () => {
   });
 
   setVerification({
-    newsMatch: true,
-    volunteerReports: true,
-    nearbyIncidents: true,
-    score: Number(parsed.confidence),
-    status:
-      Number(parsed.confidence) >= 90
-        ? "VERIFIED"
-        : Number(parsed.confidence) >= 60
-        ? "LIKELY"
-        : "UNVERIFIED",
-  });
+  newsMatch: true,
+  volunteerReports: true,
+  nearbyIncidents: true,
+
+  fakeReportProbability:
+    verificationData.verification.fakeReportProbability,
+
+  score: Number(parsed.confidence),
+
+  status:
+    Number(parsed.confidence) >= 90
+      ? "VERIFIED"
+      : Number(parsed.confidence) >= 60
+      ? "LIKELY"
+      : "UNVERIFIED",
+});
 let deploymentResources = [];
 let reason = "";
 
@@ -535,6 +616,21 @@ setPrediction({
     <h3>
       Status: {verification.status}
     </h3>
+    <p>
+  🚨 Fake Report Probability:
+  {verification.fakeReportProbability}%
+</p>
+
+{verification.fakeReportProbability > 50 && (
+  <p
+    style={{
+      color: "#ff4d4d",
+      fontWeight: "bold"
+    }}
+  >
+    ⚠️ Possible False Report Detected
+  </p>
+)}
   </div>
 )}
 {deployment && (
@@ -566,6 +662,27 @@ setPrediction({
     </p>
   ))}
 </div>
+  </div>
+)}
+{agentTimeline.length > 0 && (
+  <div style={{ marginTop: "25px" }}>
+    <h3>🤖 Agent Activity Timeline</h3>
+
+    <div style={{ marginTop: "15px" }}>
+      {agentTimeline.map((agent, index) => (
+        <p
+          key={index}
+          style={{
+            margin: "10px 0",
+            padding: "12px",
+            backgroundColor: "#0f172a",
+            borderRadius: "10px"
+          }}
+        >
+          {agent}
+        </p>
+      ))}
+    </div>
   </div>
 )}
 {agentLog.length > 0 && (
