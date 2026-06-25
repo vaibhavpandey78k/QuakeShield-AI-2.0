@@ -1,99 +1,116 @@
-# 🌍 QuakeShield
-### AI-Powered Multi-Agent Disaster Intelligence Platform
+# 🌍 QuakeShield AI
 
-QuakeShield is an AI-driven disaster response platform designed to assist emergency teams during earthquakes and large-scale crises. It combines Microsoft Phi-4 intelligence with a multi-agent architecture to transform unstructured incident reports into actionable operational insights.
+### Multi-Agent Disaster Intelligence Platform for Emergency Response
+
+QuakeShield AI is an intelligent disaster response platform designed to assist emergency teams during earthquakes, infrastructure failures, and large-scale emergencies. The platform combines Microsoft Phi intelligence with a coordinated multi-agent architecture that transforms unstructured incident reports into actionable operational intelligence.
 
 ---
 
 ## 🚨 Problem Statement
 
-During disasters, emergency responders face three major challenges:
+During disasters, emergency responders face several critical challenges:
 
-- Information overload from incoming reports.
-- Difficulty prioritizing incidents quickly.
-- Limited emergency resources that must be allocated efficiently.
+* Information overload from incoming reports.
+* Difficulty verifying incident credibility.
+* Delayed resource allocation decisions.
+* Limited situational awareness.
+* Lack of predictive intelligence during evolving crises.
 
-Traditional systems only display data. QuakeShield goes a step further by reasoning through incidents and supporting operational decision-making.
+Traditional systems focus on displaying information. QuakeShield AI focuses on understanding, verifying, predicting, and supporting operational decision-making.
 
 ---
 
 ## 💡 Solution
 
-QuakeShield acts as an intelligent disaster command center.
+QuakeShield AI functions as an intelligent disaster command center.
 
-It can:
+The platform can:
 
-- Understand natural language incident reports.
-- Extract structured disaster intelligence.
-- Verify and classify incidents.
-- Allocate emergency resources dynamically.
-- Warn when resources become exhausted.
-- Simulate large-scale earthquake scenarios.
+* Understand natural language incident reports.
+* Extract structured disaster intelligence.
+* Verify incident credibility.
+* Detect potentially unreliable reports.
+* Forecast emerging risks.
+* Allocate emergency resources.
+* Generate executive-level operational briefings.
 
 ---
 
-## 🤖 Multi-Agent Architecture
+## 🧠 Multi-Agent Architecture
 
 ```text
-🧠 Intake Agent
-        ↓
-🤖 Phi-4 Intelligence
+📥 Intake Agent
         ↓
 🔍 Verification Agent
         ↓
-🚑 Resource Allocation Agent
-        ↓
-⚠️ Resource Exhaustion Logic
-        ↓
 🔮 Prediction Agent
         ↓
-📋 Executive Briefing
+🚑 Deployment Agent
+        ↓
+📄 Reporting Agent
 ```
 
----
-
-## ✨ Key Features
-
-### 🧠 Microsoft Phi-4 Intelligence
-- Natural language understanding.
-- Structured JSON extraction.
-- Confidence scoring.
-
-### 🔍 Verification Agent
-- Assesses credibility of incidents.
-- Generates verification reports.
-
-### 🚑 Resource Allocation Agent
-- Dynamically allocates:
-  - Ambulances
-  - Urban Search & Rescue Teams
-  - Helicopters
-
-### ⚠️ Resource Exhaustion Detection
-- Detects depleted emergency assets.
-- Triggers operational warnings.
-
-### 🔮 Prediction Agent
-- Anticipates secondary impacts.
-- Predicts hospital overload risks.
-
-### 🌍 Earthquake Simulation
-- One-click Magnitude 7.2 earthquake simulation.
-- Multiple simultaneous incidents.
-- Agent coordination under stress conditions.
+Each agent is responsible for a specialized task while collaborating through a structured workflow.
 
 ---
 
-## 🛠 Tech Stack
+## ✨ Core Features
 
-- React
-- Vite
-- Microsoft Phi-4-mini-instruct
-- GitHub Models
-- JavaScript
-- Leaflet
-- Git
-- GitHub
+### 🧠 Microsoft Phi Intelligence
+
+* Natural language incident analysis
+* Structured JSON extraction
+* Disaster classification
+* Confidence estimation
+
+### 🤖 Multi-Agent Coordination
+
+* Intake Agent
+* Verification Agent
+* Prediction Agent
+* Deployment Agent
+* Reporting Agent
+
+### 🔒 Security & Trust Layer
+
+* Confidence scoring engine
+* Fake report detection
+* Incident validation workflow
+* Multi-agent verification pipeline
+
+### 🚑 Resource Allocation
+
+* Ambulance deployment planning
+* Rescue team allocation
+* Emergency response recommendations
+
+### 🔮 Predictive Intelligence
+
+* Risk forecasting
+* Hospital overload detection
+* Resource demand estimation
+* Early warning insights
+
+### 📊 Command Center Dashboard
+
+* Interactive crisis map
+* Agent activity timeline
+* Agent communication log
+* Executive briefing generation
+* Operational status monitoring
+
+---
+
+## 🛠 Technology Stack
+
+* React
+* Vite
+* JavaScript
+* Leaflet
+* Microsoft Phi
+* GitHub Models
+* Git
+* GitHub
 
 ---
 
@@ -137,86 +154,74 @@ http://localhost:5173
 
 ---
 
-## 🎮 Demo Workflow
+## ⚙️ System Workflow
 
-### Normal Mode
-
-1. Enter a disaster report.
-2. Phi-4 analyzes the incident.
-3. Agents coordinate verification.
-4. Resources are allocated.
-5. Predictions are generated.
-
-### Simulation Mode
-
-1. Click:
-
-```
-🌍 Simulate Magnitude 7.2 Earthquake
-```
-
-2. Observe:
-
-- Incident Feed updates.
-- Executive Briefing changes.
-- Resource allocation shifts.
-- Resource exhaustion warnings.
-- Agent Communication Log evolves.
+1. Incident report is submitted.
+2. Intake Agent extracts disaster intelligence.
+3. Verification Agent validates credibility.
+4. Prediction Agent forecasts emerging risks.
+5. Deployment Agent recommends resource allocation.
+6. Reporting Agent generates an executive briefing.
 
 ---
 
-## 📸 Suggested Screenshots
+## 📸 Project Showcase
 
-- Phi JSON Analysis
-- Agent Communication Log
-- Resource Exhaustion Warnings
-- Earthquake Simulation Dashboard
+### Dashboard Overview
+
+![Dashboard](screenshots/dashboard-overview.png)
+
+---
+
+### Multi-Agent Architecture
+
+![Architecture](screenshots/multi-agent-architecture.png)
+
+---
+
+### Incident Analysis Engine
+
+![Analysis](screenshots/incident-analysis.png)
+
+---
+
+### Verification & Trust Layer
+
+![Verification](screenshots/verification-engine.png)
+
+---
+
+### Agent Communication Layer
+
+![Communication](screenshots/agent-communication.png)
+
+---
+
+### Agent Activity Timeline
+
+![Timeline](screenshots/agent-timeline.png)
 
 ---
 
 ## 🔒 Security
 
-- API tokens are protected using `.env`.
-- Sensitive credentials are excluded using `.gitignore`.
+QuakeShield AI includes multiple trust and validation mechanisms:
+
+* Fake report detection
+* Confidence-based verification
+* Multi-agent validation workflow
+* Secure environment variable management
+* Credential protection through `.gitignore`
 
 ---
-## 📸 QuakeShield in Action
-
-### 🧠 Phi-4 Incident Analysis
-
-![Phi Analysis](screenshots/phi-analysis.png)
-
----
-
-### 🤖 Agent Communication Log
-
-![Agent Log](screenshots/agent-log.png)
-
----
-
-### ⚠️ Resource Exhaustion Detection
-
-![Resource Exhaustion](screenshots/resources-exhaustion.png)
-
----
-
-### 🌍 Earthquake Simulation Dashboard
-
-![Earthquake Dashboard](screenshots/earthquake-simulation01.png)
-
----
-
-### 🔄 Multi-Agent Coordination During Simulation
-
-![Earthquake Agents](screenshots/earthquake-agentlog02.png)
 
 ## 🌟 Future Enhancements
 
-- Real-time earthquake feeds.
-- GIS-based deployment routing.
-- Volunteer coordination.
-- Live hospital availability tracking.
-- SMS alert integration.
+* Real-time disaster feed integration
+* Satellite imagery analysis
+* Social media signal monitoring
+* Live responder coordination
+* Cross-region emergency intelligence
 
 ---
 
@@ -224,10 +229,15 @@ http://localhost:5173
 
 **Vaibhav Pandey**
 
-Built as part of an AI disaster response initiative to explore how large language models and agentic systems can support emergency decision-making.
+B.Tech Student, KIIT University
+
+Focused on AI Systems, Multi-Agent Applications, and Disaster Intelligence Solutions.
 
 ---
 
-## 🏆 QuakeShield
+## 🏆 QuakeShield AI
+
+Detect • Verify • Predict • Deploy • Report
+
 
 *"Transforming disaster information into coordinated action."*
