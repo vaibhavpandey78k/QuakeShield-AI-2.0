@@ -66,6 +66,7 @@ const analyzeIncident = async () => {
   const text = incidentText.toLowerCase();
 
   try {
+    let communicationLog = [];
   setAgentTimeline([]);
 
 setAgentTimeline(prev => [
@@ -76,6 +77,9 @@ setAgentTimeline(prev => [
 const intake = await intakeAgent(incidentText);
 
 const parsed = JSON.parse(intake.analysis);
+communicationLog.push(
+  `📥 Intake Agent → Incident categorized as ${parsed.category}`
+);
 
 setAgentTimeline(prev => [
   ...prev,
@@ -89,6 +93,9 @@ setAgentTimeline(prev => [
 
 const verificationData =
   await verificationAgent(parsed);
+  communicationLog.push(
+  `🔍 Verification Agent → Confidence ${verificationData.confidence}%`
+);
 
 setAgentTimeline(prev => [
   ...prev,
@@ -102,6 +109,9 @@ setAgentTimeline(prev => [
 
 const predictionData =
   await predictionAgent(parsed);
+  communicationLog.push(
+  `🔮 Prediction Agent → Risk forecast generated`
+);
 
 setAgentTimeline(prev => [
   ...prev,
@@ -115,6 +125,9 @@ setAgentTimeline(prev => [
 
 const deploymentData =
   await deploymentAgent(predictionData);
+  communicationLog.push(
+  `🚑 Deployment Agent → Resources allocated`
+);
 
 setAgentTimeline(prev => [
   ...prev,
@@ -133,6 +146,10 @@ const report =
     predictionData,
     deploymentData
   );
+
+communicationLog.push(
+  `📄 Reporting Agent → Report generated`
+);
 
 setAgentTimeline(prev => [
   ...prev,
@@ -238,11 +255,13 @@ setPrediction({
  const logs = [];
 
 logs.push(
-  `🧠 Intake Agent: Incident classified as ${parsed.category}.`
+  `🧠 Intake Agent → Verification Agent:
+Incident classified as ${parsed.category} with ${parsed.victims} estimated victims.`
 );
 
 logs.push(
-  `🔍 Verification Agent: Confidence assessed at ${parsed.confidence}%. Incident ${
+  `🔍 Verification Agent → Prediction Agent:
+Confidence ${parsed.confidence}%. Incident forwarded and Incident ${
     Number(parsed.confidence) >= 90
       ? "verified"
       : Number(parsed.confidence) >= 60
@@ -252,14 +271,19 @@ logs.push(
 );
 
 logs.push(
-  `🚑 Resource Agent: ${parsed.action}.`
+  `🚑 Deployment Agent → Reporting Agent:
+${parsed.action}. Resources allocated.`
 );
 
 if (insights.length > 0) {
   logs.push(
-    `🔮 Prediction Agent: ${insights[0]}`
+    `🔮 Prediction Agent → Deployment Agent:
+${insights[0]}`
   );
 }
+logs.push(
+  `📄 Reporting Agent: Executive briefing generated and sent to command center.`
+);
 
 setAgentLog(logs);
 
@@ -407,6 +431,25 @@ setPrediction({
       <p style={{ color: "#94a3b8", marginBottom: "30px" }}>
         Multi-Agent Disaster Intelligence Platform for Emergency Response
       </p>
+      <div
+  style={{
+    display: "flex",
+    justifyContent: "center",
+    gap: "25px",
+    flexWrap: "wrap",
+    marginBottom: "30px",
+    color: "#22c55e",
+    fontWeight: "bold",
+  }}
+>
+  <span>🤖 5 Agents Active</span>
+
+  <span>🔒 Security Enabled</span>
+
+  <span>📡 Monitoring Live</span>
+
+  <span>🌍 4 Regions Covered</span>
+</div>
 
       {/* Top Cards */}
       <div
@@ -417,10 +460,33 @@ setPrediction({
           marginBottom: "30px",
         }}
       >
-        <Card title="🚨 Critical Incidents" value="12" />
-        <Card title="🚑 Active Resources" value="6" />
-        <Card title="👥 Civilians Affected" value="248" />
-        <Card title="✅ Verification Rate" value="87%" />
+        <Card title="🤖 Active Agents" value="5" />
+
+<Card
+  title="🎯 Confidence Score"
+  value={verification ? `${verification.score}%` : "87%"}
+/>
+
+<Card
+  title="⚠️ Threat Level"
+  value={
+    analysis?.priority
+      ? analysis.priority.toUpperCase()
+      : "MEDIUM"
+  }
+/>
+
+<Card
+  title="🚑 Resources Deployed"
+  value={
+    resources
+      ? Object.values(resources).reduce(
+          (a, b) => a + b,
+          0
+        )
+      : "6"
+  }
+/>
       </div>
 
       {/* Incident Feed + Resource Status */}
@@ -664,8 +730,57 @@ setPrediction({
 </div>
   </div>
 )}
+<div
+  style={{
+    marginTop: "25px",
+    backgroundColor: "#0f172a",
+    padding: "25px",
+    borderRadius: "15px",
+    textAlign: "center",
+  }}
+>
+  <h3>🧠 Multi-Agent Architecture</h3>
+
+  <div style={{ marginTop: "20px", lineHeight: "2.2" }}>
+    <p>📥 Intake Agent</p>
+    <h2>↓</h2>
+
+    <p>🔍 Verification Agent</p>
+    <h2>↓</h2>
+
+    <p>🔮 Prediction Agent</p>
+    <h2>↓</h2>
+
+    <p>🚑 Deployment Agent</p>
+    <h2>↓</h2>
+
+    <p>📄 Reporting Agent</p>
+  </div>
+</div>
 {agentTimeline.length > 0 && (
   <div style={{ marginTop: "25px" }}>
+  <div
+  style={{
+    marginTop: "25px",
+    backgroundColor: "#0f172a",
+    padding: "25px",
+    borderRadius: "15px",
+  }}
+>
+  <h3>🔒 Security & Trust Layer</h3>
+
+  <div style={{ marginTop: "15px" }}>
+    <p>✅ Fake Report Detection</p>
+
+    <p>✅ Confidence Scoring Engine</p>
+
+    <p>✅ Multi-Agent Verification Pipeline</p>
+
+    <p>✅ Incident Validation Workflow</p>
+
+    <p>✅ Secure AI Incident Analysis</p>
+  </div>
+</div>
     <h3>🤖 Agent Activity Timeline</h3>
 
     <div style={{ marginTop: "15px" }}>
