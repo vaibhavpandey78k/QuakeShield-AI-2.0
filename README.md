@@ -229,7 +229,6 @@ QuakeShield AI includes multiple trust and validation mechanisms:
 
 **Vaibhav Pandey**
 
-B.Tech Student, KIIT University
 
 Focused on AI Systems, Multi-Agent Applications, and Disaster Intelligence Solutions.
 
